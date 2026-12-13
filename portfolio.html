@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sourav Pal · Portfolio &amp; Projects</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles/tokens.css" />
+  <link rel="stylesheet" href="styles/app.css" />
+  <link rel="stylesheet" href="styles/portfolio.css" />
+</head>
+<body>
+  <div class="pf-shell">
+    <!-- Topbar -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <a href="index.html#/request-lifecycle/4" class="brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="24" height="22" viewBox="0 0 24 22" fill="none">
+              <path d="M12 10V15M12 15L6 18M12 15L18 18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+              <rect x="8.5" y="2" width="7" height="6" rx="1.5" fill="var(--orange)" stroke="currentColor" stroke-width="1.5"/>
+              <rect x="2" y="14" width="6.5" height="5.5" rx="1.5" fill="var(--green)" stroke="currentColor" stroke-width="1.5"/>
+              <rect x="15.5" y="14" width="6.5" height="5.5" rx="1.5" fill="var(--violet)" stroke="currentColor" stroke-width="1.5"/>
+            </svg>
+          </span>
+          <span class="brand-text">Sourav <span class="brand-highlight">Pal</span></span>
+        </a>
+      </div>
+
+      <nav class="topbar-nav" aria-label="Portfolio navigation">
+        <a href="index.html#/request-lifecycle/4" class="nav-tab">← Back to Course</a>
+        <a href="#featured" class="nav-tab active">Portfolio</a>
+        <a href="#focus" class="nav-tab">Engineering Focus</a>
+        <a href="#connect" class="nav-tab">Connect</a>
+      </nav>
+
+      <div class="topbar-right">
+        <button id="pf-theme-toggle" class="icon-btn" type="button" title="Toggle light / dark theme" aria-label="Toggle theme">
+          <svg id="theme-icon-moon" width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round">
+            <path d="M13.3 9.9A5.5 5.5 0 0 1 6.1 2.7a5.6 5.6 0 1 0 7.2 7.2z"/>
+          </svg>
+          <svg id="theme-icon-sun" class="hidden" width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+            <circle cx="8" cy="8" r="3"/>
+            <path d="M8 1.5v1.4M8 13.1v1.4M1.5 8h1.4M13.1 8h1.4M3.4 3.4l1 1M11.6 11.6l1 1M12.6 3.4l-1 1M4.4 11.6l-1 1"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="pf-main">
+      <!-- Hero -->
+      <section class="pf-hero">
+        <div class="pf-card">
+          <span class="pf-kicker">
+            <span class="pf-dot"></span>
+            SOFTWARE ENGINEER &amp; CREATOR
+          </span>
+          <h1 class="pf-title">Sourav Pal</h1>
+          <p class="pf-lead">
+            Building scalable web applications, visual developer tools, and interactive system design explainers. I share engineering breakdowns, coding tips, and architecture patterns across X, LinkedIn, and Instagram.
+          </p>
+
+          <div class="pf-actions">
+            <a href="index.html#/request-lifecycle/4" class="pf-social-btn primary">
+              ▶ Launch System Design Studio
+            </a>
+            <a href="https://www.linkedin.com/in/sourav112/" target="_blank" rel="noopener noreferrer" class="pf-social-btn">
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                <path d="M3.6 5.8H1.4v8.4h2.2V5.8zM2.5 2a1.3 1.3 0 1 0 0 2.6 1.3 1.3 0 0 0 0-2.6zM14.5 9.4c0-2.3-1.2-3.8-3.2-3.8-1.1 0-1.9.6-2.2 1.2V5.8H6.9v8.4h2.2V9.8c0-1.1.6-1.8 1.5-1.8s1.5.6 1.5 1.8v4.4h2.4V9.4z"/>
+              </svg>
+              LinkedIn
+            </a>
+            <a href="https://x.com/souravCoder1" target="_blank" rel="noopener noreferrer" class="pf-social-btn">
+              <svg width="13" height="13" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                <path d="M12.6 1.5h2.2L9.9 7.1l5.7 7.4h-4.5L7.6 9.9l-4 4.6H1.4l5.2-5.9L1.1 1.5h4.6l3.2 4.2 3.7-4.2zm-.8 11.7h1.2L5 2.7H3.7l8.1 10.5z"/>
+              </svg>
+              @souravCoder1
+            </a>
+            <a href="https://www.instagram.com/coding_with_pal/" target="_blank" rel="noopener noreferrer" class="pf-social-btn">
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                <rect x="2" y="2" width="12" height="12" rx="3.4"/>
+                <circle cx="8" cy="8" r="2.7"/>
+                <circle cx="11.6" cy="4.4" r="0.8" fill="currentColor" stroke="none"/>
+              </svg>
+              @coding_with_pal
+            </a>
+          </div>
+        </div>
+
+        <div class="pf-hero-diagram">
+          <div class="pf-diagram-head">
+            <span>LIVE ARCHITECTURE PREVIEW</span>
+            <span>60 FPS SVG</span>
+          </div>
+          <div id="pf-diagram-mount" style="flex:1;display:flex;align-items:center;justify-content:center"></div>
+        </div>
+      </section>
+
+      <!-- Featured Work -->
+      <section id="featured">
+        <div class="pf-section-head">
+          <h2>Featured Project</h2>
+          <span style="font-size:12px;color:var(--muted)">Interactive visual engineering</span>
+        </div>
+
+        <div class="pf-project-card featured">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap">
+            <div>
+              <div class="pf-tag-list" style="margin-bottom:8px">
+                <span class="pill pill-green">Flagship App</span>
+                <span class="pill pill-amber">Isometric SVG Engine</span>
+                <span class="pill pill-violet">Zero Build Dependencies</span>
+              </div>
+              <h3 style="margin:0;font-size:21px;font-weight:800;letter-spacing:-0.02em">System Design Studio</h3>
+              <p style="margin:6px 0 0;color:var(--ink-2);max-width:72ch">
+                An interactive visual course covering request lifecycles, caching, load balancing, replication, sharding, incident simulators, and 100-to-10M user scale blueprints with live latency telemetry.
+              </p>
+            </div>
+            <a href="index.html#/request-lifecycle/4" class="pf-social-btn primary">Open App →</a>
+          </div>
+
+          <div class="pf-grid-3">
+            <a href="index.html#/request-lifecycle/4" class="bp-info-card" style="margin:0">
+              <div style="font-weight:800;margin-bottom:4px">▶ Learn Mode (14 Lessons)</div>
+              <div style="font-size:12px;color:var(--muted)">Step-by-step animated diagrams with live latency &amp; CPU meters.</div>
+            </a>
+            <a href="index.html#/practice/db-melting" class="bp-info-card" style="margin:0">
+              <div style="font-weight:800;margin-bottom:4px">▶ Incident Simulators</div>
+              <div style="font-size:12px;color:var(--muted)">Diagnose melting databases and watch topology recover in real time.</div>
+            </a>
+            <a href="index.html#/blueprints/saas/6" class="bp-info-card" style="margin:0">
+              <div style="font-weight:800;margin-bottom:4px">▶ Scale Blueprints (100 → 10M)</div>
+              <div style="font-size:12px;color:var(--muted)">Slide across growth stages to see when caches, shards, and cells arrive.</div>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Engineering Focus -->
+      <section id="focus">
+        <div class="pf-section-head">
+          <h2>What I Build &amp; Teach</h2>
+          <span style="font-size:12px;color:var(--muted)">Systems · Frontend · Content</span>
+        </div>
+
+        <div class="pf-grid-3">
+          <div class="pf-project-card">
+            <div>
+              <span class="pill pill-blue">Architecture</span>
+              <h3 style="margin:10px 0 6px;font-size:16px">Scalable Web Systems</h3>
+              <p style="margin:0;font-size:12px;color:var(--muted)">
+                Designing resilient APIs, caching layers, async queues, and multi-region data flows that stay fast under real production spikes.
+              </p>
+            </div>
+            <div class="pf-tag-list">
+              <span class="kbd-chip">Caching</span>
+              <span class="kbd-chip">Load Balancing</span>
+              <span class="kbd-chip">Sharding</span>
+            </div>
+          </div>
+
+          <div class="pf-project-card">
+            <div>
+              <span class="pill pill-orange">Interfaces</span>
+              <h3 style="margin:10px 0 6px;font-size:16px">Interactive Visualizers</h3>
+              <p style="margin:0;font-size:12px;color:var(--muted)">
+                Turning abstract infrastructure concepts into crisp, tactile SVG simulations and zero-friction web experiences.
+              </p>
+            </div>
+            <div class="pf-tag-list">
+              <span class="kbd-chip">SVG Animation</span>
+              <span class="kbd-chip">Vanilla JS</span>
+              <span class="kbd-chip">Design Systems</span>
+            </div>
+          </div>
+
+          <div class="pf-project-card">
+            <div>
+              <span class="pill pill-violet">Community</span>
+              <h3 style="margin:10px 0 6px;font-size:16px">Coding With Pal</h3>
+              <p style="margin:0;font-size:12px;color:var(--muted)">
+                Sharing bite-sized system design lessons, engineering mental models, and developer workflows across Instagram, X, and LinkedIn.
+              </p>
+            </div>
+            <div class="pf-tag-list">
+              <span class="kbd-chip">@coding_with_pal</span>
+              <span class="kbd-chip">@souravCoder1</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Connect -->
+      <section id="connect">
+        <div class="pf-card">
+          <div class="pf-section-head" style="margin-bottom:8px">
+            <h2>Connect with Sourav Pal</h2>
+            <span style="font-size:12px;color:var(--muted)">Open to collaborations &amp; feedback</span>
+          </div>
+          <p style="margin:0 0 14px;font-size:12.5px;color:var(--ink-2)">
+            Follow along for system design breakdowns, web engineering builds, and new interactive modules:
+          </p>
+          <div class="pf-grid-3">
+            <a href="https://www.linkedin.com/in/sourav112/" target="_blank" rel="noopener noreferrer" class="bp-info-card" style="margin:0;display:flex;justify-content:space-between;align-items:center">
+              <div>
+                <div style="font-weight:800">LinkedIn</div>
+                <div style="font-size:11.5px;color:var(--muted)">linkedin.com/in/sourav112</div>
+              </div>
+              <span class="step-chip">Visit ↗</span>
+            </a>
+            <a href="https://x.com/souravCoder1" target="_blank" rel="noopener noreferrer" class="bp-info-card" style="margin:0;display:flex;justify-content:space-between;align-items:center">
+              <div>
+                <div style="font-weight:800">X (Twitter)</div>
+                <div style="font-size:11.5px;color:var(--muted)">@souravCoder1</div>
+              </div>
+              <span class="step-chip">Visit ↗</span>
+            </a>
+            <a href="https://www.instagram.com/coding_with_pal/" target="_blank" rel="noopener noreferrer" class="bp-info-card" style="margin:0;display:flex;justify-content:space-between;align-items:center">
+              <div>
+                <div style="font-weight:800">Instagram</div>
+                <div style="font-size:11.5px;color:var(--muted)">@coding_with_pal</div>
+              </div>
+              <span class="step-chip">Visit ↗</span>
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="pf-footer">
+      <div class="pf-footer-inner">
+        <span>Built by <strong>Sourav Pal</strong></span>
+        <div style="display:flex;gap:14px;flex-wrap:wrap">
+          <a href="index.html#/request-lifecycle/4" style="text-decoration:underline">System Design Studio</a>
+          <a href="https://www.linkedin.com/in/sourav112/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a href="https://x.com/souravCoder1" target="_blank" rel="noopener noreferrer">X (@souravCoder1)</a>
+          <a href="https://www.instagram.com/coding_with_pal/" target="_blank" rel="noopener noreferrer">Instagram (@coding_with_pal)</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script src="src/engine/diagram.js"></script>
+  <script>
+    (function () {
+      const STORAGE_KEY = 'sd_studio_state_v1';
+      let theme = 'light';
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed.theme === 'dark' || parsed.theme === 'light') theme = parsed.theme;
+        }
+      } catch (_) {}
+
+      function applyTheme() {
+        document.documentElement.setAttribute('data-theme', theme);
+        const moon = document.getElementById('theme-icon-moon');
+        const sun = document.getElementById('theme-icon-sun');
+        if (moon && sun) {
+          moon.classList.toggle('hidden', theme === 'dark');
+          sun.classList.toggle('hidden', theme !== 'dark');
+        }
+      }
+
+      applyTheme();
+
+      document.getElementById('pf-theme-toggle').addEventListener('click', function () {
+        theme = theme === 'dark' ? 'light' : 'dark';
+        applyTheme();
+        try {
+          const existing = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+          existing.theme = theme;
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(existing));
+        } catch (_) {}
+      });
+
+      const mount = document.getElementById('pf-diagram-mount');
+      if (mount && window.SD && window.SD.IsometricDiagram) {
+        const diag = new window.SD.IsometricDiagram(mount);
+        diag.render({
+          viewBox: '0 0 520 300',
+          nodes: [
+            { id: 'u', kind: 'laptop', x: 115, y: 170, label: 'visitor', pill: 'sourav.dev' },
+            { id: 'app', kind: 'hex', color: 'blue', icon: 'server', x: 280, y: 150, label: 'Portfolio\n+ Studio', load: 22 },
+            { id: 'cache', kind: 'cylinder', color: 'green', icon: 'bolt', x: 420, y: 85, label: 'Edge CDN' },
+            { id: 'db', kind: 'cylinder', color: 'purple', icon: 'db', x: 420, y: 225, label: '14 Lessons' },
+          ],
+          edges: [
+            { from: 'u', to: 'app', dx1: 42, dy1: -8, dx2: -36, dy2: 8, bidir: true, packets: [{ type: 'request', speed: 0.45 }, { type: 'response', reverse: true, speed: 0.45, offset: 0.5 }] },
+            { from: 'app', to: 'cache', dx1: 32, dy1: -16, dx2: -32, dy2: 14, bidir: true, packets: [{ type: 'cache', speed: 0.55 }] },
+            { from: 'app', to: 'db', dx1: 32, dy1: 16, dx2: -32, dy2: -14, bidir: true, packets: [{ type: 'event', speed: 0.4 }] },
+          ],
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
