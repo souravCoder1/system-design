@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Instagram Reel Studio · @coding_with_pal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles/tokens.css" />
+  <link rel="stylesheet" href="styles/app.css" />
+  <style>
+    .reel-shell {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    .reel-workspace {
+      flex: 1;
+      max-width: 1200px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 20px 24px 40px;
+      display: grid;
+      grid-template-columns: minmax(280px, 380px) minmax(0, 1fr);
+      gap: 24px;
+      align-items: start;
+    }
+    .phone-stage {
+      background: var(--card);
+      border: 1.5px solid var(--ink);
+      border-radius: 22px;
+      padding: 12px;
+      box-shadow: 4px 6px 0 var(--drop);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+    .reel-canvas {
+      width: 100%;
+      aspect-ratio: 9 / 16;
+      border-radius: 14px;
+      border: 1px solid var(--line-strong);
+      display: block;
+      background: #f4ebe0;
+    }
+    .reel-controls-col {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .reel-panel {
+      background: var(--card);
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--card-shadow);
+    }
+    .scene-pills {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(155px, 1fr));
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .scene-pill {
+      text-align: left;
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--line-strong);
+      background: var(--sheet);
+      cursor: pointer;
+      font-size: 11.5px;
+      transition: all 0.12s ease;
+    }
+    .scene-pill:hover {
+      border-color: var(--ink);
+    }
+    .scene-pill.active {
+      background: var(--green);
+      border-color: var(--ink);
+      box-shadow: var(--pop-shadow-sm);
+      font-weight: 700;
+    }
+    .field-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .field-label {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    .field-input {
+      height: 34px;
+      padding: 0 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--line-strong);
+      background: var(--sheet);
+      font-size: 12px;
+      color: var(--ink);
+      outline: none;
+    }
+    .field-input:focus {
+      border-color: var(--ink);
+    }
+    .progress-strip {
+      width: 100%;
+      height: 7px;
+      border-radius: 99px;
+      background: var(--line);
+      overflow: hidden;
+    }
+    .progress-strip-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--green-3);
+      transition: width 0.08s linear;
+    }
+    .export-status {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+    @media (max-width: 860px) {
+      .reel-workspace {
+        grid-template-columns: 1fr;
+      }
+      .phone-stage {
+        max-width: 360px;
+        margin: 0 auto;
+        width: 100%;
+      }
+      .field-row {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="reel-shell">
+    <header class="topbar">
+      <div class="topbar-left">
+        <a href="index.html#/request-lifecycle/4" class="brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="24" height="22" viewBox="0 0 24 22" fill="none">
+              <path d="M12 10V15M12 15L6 18M12 15L18 18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+              <rect x="8.5" y="2" width="7" height="6" rx="1.5" fill="var(--orange)" stroke="currentColor" stroke-width="1.5"/>
+              <rect x="2" y="14" width="6.5" height="5.5" rx="1.5" fill="var(--green)" stroke="currentColor" stroke-width="1.5"/>
+              <rect x="15.5" y="14" width="6.5" height="5.5" rx="1.5" fill="var(--violet)" stroke="currentColor" stroke-width="1.5"/>
+            </svg>
+          </span>
+          <span class="brand-text">Reel <span class="brand-highlight">Studio</span></span>
+        </a>
+      </div>
+
+      <nav class="topbar-nav">
+        <a href="index.html#/request-lifecycle/4" class="nav-tab">← Back to Course</a>
+        <a href="portfolio.html" class="nav-tab">Portfolio</a>
+        <span class="nav-tab active">9:16 Reel Exporter</span>
+      </nav>
+
+      <div class="topbar-right">
+        <button id="reel-theme-btn" class="ctrl-btn" type="button">Theme: Light</button>
+      </div>
+    </header>
+
+    <main class="reel-workspace">
+      <div class="phone-stage">
+        <canvas id="reel-canvas" class="reel-canvas" width="1080" height="1920"></canvas>
+        <div class="progress-strip">
+          <div id="reel-progress" class="progress-strip-fill"></div>
+        </div>
+        <div style="width:100%;display:flex;justify-content:space-between;font-size:11px;color:var(--muted)">
+          <span id="reel-timecode">00.0s / 28.0s</span>
+          <span>1080 × 1920 · 9:16</span>
+        </div>
+      </div>
+
+      <div class="reel-controls-col">
+        <div class="reel-panel">
+          <div class="section-micro-label">PROMO REEL GENERATOR · 28 SECONDS</div>
+          <h1 style="margin:4px 0 6px;font-size:22px;font-weight:800;letter-spacing:-0.03em">
+            System Design Studio — Instagram Reel
+          </h1>
+          <p style="margin:0;color:var(--muted);font-size:12.5px">
+            Animated 9:16 vertical promo video rendered natively at 1080×1920. Preview every scene, customize your handle/URL, and export a ready-to-post video file.
+          </p>
+
+          <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:14px">
+            <button id="btn-play" class="btn btn-primary" type="button" style="flex:0 0 auto;min-width:110px">⏸ Pause</button>
+            <button id="btn-replay" class="btn" type="button">↺ Replay</button>
+            <button id="btn-export" class="btn" type="button" style="background:var(--amber)">⬇ Export Video (.webm)</button>
+          </div>
+          <div id="export-status" class="export-status"></div>
+        </div>
+
+        <div class="reel-panel">
+          <div class="section-micro-label">CUSTOMIZE CALL-TO-ACTION</div>
+          <div class="field-row">
+            <label class="field-label">
+              INSTAGRAM HANDLE
+              <input id="inp-handle" class="field-input" type="text" value="@coding_with_pal" />
+            </label>
+            <label class="field-label">
+              SITE / BIO LABEL
+              <input id="inp-url" class="field-input" type="text" value="Link in bio · Free & Interactive" />
+            </label>
+          </div>
+        </div>
+
+        <div class="reel-panel">
+          <div class="section-micro-label">SCENES (CLICK TO JUMP)</div>
+          <div id="scene-pills" class="scene-pills"></div>
+        </div>
+
+        <div class="reel-panel">
+          <div class="section-micro-label">POSTING WORKFLOW</div>
+          <div style="font-size:12px;color:var(--ink-2);line-height:1.65">
+            1. Toggle <strong>Light</strong> or <strong>Dark</strong> Reel theme (top-right).<br />
+            2. Click <strong>Export Video (.webm)</strong> — it records the full 28s 1080×1920 cut automatically.<br />
+            3. Upload to Instagram Reels (or CapCut), pair with upbeat synth/lo-fi audio, and paste the caption from <code>REEL_PROMO_KIT.md</code>.
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const W = 1080;
+      const H = 1920;
+      const TOTAL_DURATION = 28.0;
+
+      const SCENES = [
+        { id: 0, title: '1. Hook (0–3.5s)', start: 0, end: 3.5 },
+        { id: 1, title: '2. Request Flow (3.5–9s)', start: 3.5, end: 9.0 },
+        { id: 2, title: '3. DB Melting Fix (9–15.5s)', start: 9.0, end: 15.5 },
+        { id: 3, title: '4. Scale 100→10M (15.5–21s)', start: 15.5, end: 21.0 },
+        { id: 4, title: '5. 4 Modes (21–24.5s)', start: 21.0, end: 24.5 },
+        { id: 5, title: '6. CTA Outro (24.5–28s)', start: 24.5, end: 28.0 },
+      ];
+
+      const PALETTES = {
+        light: {
+          bg: '#f4ebe0',
+          sheet: '#f9f2e8',
+          card: '#f8f0e6',
+          ink: '#1d1b18',
+          muted: '#6f6961',
+          line: '#c6bbac',
+          grid: 'rgba(111, 105, 97, 0.14)',
+          green: '#cfe3b2',
+          green2: '#9fd077',
+          greenInk: '#1e421c',
+          blueTop: '#bdd5f2',
+          blueSide: '#8eb1df',
+          yellowTop: '#f7d889',
+          yellowSide: '#dfb354',
+          purpleTop: '#d8c6ef',
+          purpleSide: '#b194d9',
+          orangeTop: '#f7c593',
+          orangeSide: '#df9a5b',
+          redTop: '#f5b9ad',
+          redSide: '#d77a69',
+          dangerBg: '#fbe2dc',
+          dangerStroke: '#d96b55',
+          dangerInk: '#7a2114',
+          amber: '#f9e6b3',
+          violet: '#e7ddf5',
+        },
+        dark: {
+          bg: '#0b0c11',
+          sheet: '#111318',
+          card: '#151821',
+          ink: '#f2f3f5',
+          muted: '#9699a3',
+          line: '#343740',
+          grid: 'rgba(150, 153, 163, 0.11)',
+          green: '#1d3924',
+          green2: '#46a758',
+          greenInk: '#b9f1be',
+          blueTop: '#2f517a',
+          blueSide: '#1e3654',
+          yellowTop: '#8f702b',
+          yellowSide: '#644d1a',
+          purpleTop: '#4b3972',
+          purpleSide: '#332650',
+          orangeTop: '#8a5126',
+          orangeSide: '#5e3515',
+          redTop: '#863830',
+          redSide: '#5b231d',
+          dangerBg: '#361916',
+          dangerStroke: '#c95846',
+          dangerInk: '#ffb6aa',
+          amber: '#332a14',
+          violet: '#2a2543',
+        },
+      };
+
+      const canvas = document.getElementById('reel-canvas');
+      const ctx = canvas.getContext('2d');
+      const progressEl = document.getElementById('reel-progress');
+      const timecodeEl = document.getElementById('reel-timecode');
+      const pillsEl = document.getElementById('scene-pills');
+      const btnPlay = document.getElementById('btn-play');
+      const btnReplay = document.getElementById('btn-replay');
+      const btnExport = document.getElementById('btn-export');
+      const exportStatus = document.getElementById('export-status');
+      const inpHandle = document.getElementById('inp-handle');
+      const inpUrl = document.getElementById('inp-url');
+      const themeBtn = document.getElementById('reel-theme-btn');
+
+      let reelTheme = 'light';
+      let playing = true;
+      let elapsed = 0;
+      let lastFrameTs = performance.now();
+      let exporting = false;
+      let recorder = null;
+
+      function easeOutCubic(x) {
+        const t = Math.max(0, Math.min(1, x));
+        return 1 - Math.pow(1 - t, 3);
+      }
+
+      function clamp01(x) {
+        return Math.max(0, Math.min(1, x));
+      }
+
+      function drawRoundedRect(x, y, w, h, r) {
+        ctx.beginPath();
+        ctx.roundRect(x, y, w, h, r);
+      }
+
+      function drawIsoGrid(p) {
+        ctx.save();
+        ctx.strokeStyle = p.grid;
+        ctx.lineWidth = 2;
+        const stepX = 96;
+        const stepY = 55.4;
+        for (let y = -stepY; y < H + stepY; y += stepY) {
+          for (let x = -stepX; x < W + stepX; x += stepX) {
+            ctx.beginPath();
+            ctx.moveTo(x + stepX / 2, y);
+            ctx.lineTo(x + stepX, y + stepY / 2);
+            ctx.lineTo(x + stepX / 2, y + stepY);
+            ctx.lineTo(x, y + stepY / 2);
+            ctx.closePath();
+            ctx.stroke();
+          }
+        }
+        ctx.restore();
+      }
+
+      function drawPill(x, y, text, bg, stroke, color, fontSize) {
+        ctx.save();
+        ctx.font = `700 ${fontSize || 28}px "JetBrains Mono", monospace`;
+        const w = ctx.measureText(text).width + 44;
+        const h = (fontSize || 28) + 26;
+        ctx.fillStyle = stroke;
+        drawRoundedRect(x - w / 2 + 4, y - h / 2 + 5, w, h, h / 2);
+        ctx.fill();
+
+        ctx.fillStyle = bg;
+        ctx.strokeStyle = stroke;
+        ctx.lineWidth = 3;
+        drawRoundedRect(x - w / 2, y - h / 2, w, h, h / 2);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = color;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(text, x, y + 2);
+        ctx.restore();
+      }
+
+      function drawHexNode(x, y, label, topC, sideC, strokeC, inkC, scale, loadPct) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.scale(scale, scale);
+
+        const hw = 112;
+        // Shadow
+        ctx.fillStyle = 'rgba(0,0,0,0.16)';
+        ctx.beginPath();
+        ctx.moveTo(0, -82 + 18);
+        ctx.lineTo(hw, -34 + 18);
+        ctx.lineTo(hw, 42 + 18);
+        ctx.lineTo(0, 90 + 18);
+        ctx.lineTo(-hw, 42 + 18);
+        ctx.lineTo(-hw, -34 + 18);
+        ctx.closePath();
+        ctx.fill();
+
+        // Extruded base
+        ctx.fillStyle = sideC;
+        ctx.strokeStyle = strokeC;
+        ctx.lineWidth = 3.5;
+        ctx.beginPath();
+        ctx.moveTo(-hw, 34);
+        ctx.lineTo(0, 78);
+        ctx.lineTo(hw, 34);
+        ctx.lineTo(hw, 58);
+        ctx.lineTo(0, 102);
+        ctx.lineTo(-hw, 58);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+
+        // Top face
+        ctx.fillStyle = topC;
+        ctx.beginPath();
+        ctx.moveTo(0, -86);
+        ctx.lineTo(hw, -38);
+        ctx.lineTo(hw, 34);
+        ctx.lineTo(0, 78);
+        ctx.lineTo(-hw, 34);
+        ctx.lineTo(-hw, -38);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+
+        // Text
+        const lines = label.split('\n');
+        ctx.fillStyle = inkC;
+        ctx.font = '800 28px "JetBrains Mono", monospace';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        lines.forEach((ln, i) => {
+          ctx.fillText(ln, 0, lines.length > 1 ? -10 + i * 34 : 4);
+        });
+
+        if (typeof loadPct === 'number') {
+          const barColor = loadPct >= 85 ? '#d9534f' : loadPct >= 65 ? '#eab308' : '#58b358';
+          ctx.fillStyle = '#ffffff';
+          ctx.strokeStyle = loadPct >= 85 ? '#d9534f' : strokeC;
+          ctx.lineWidth = 3;
+          drawRoundedRect(-96, -138, 192, 46, 23);
+          ctx.fill();
+          ctx.stroke();
+          ctx.fillStyle = '#ddd';
+          drawRoundedRect(-72, -122, 82, 14, 7);
+          ctx.fill();
+          ctx.fillStyle = barColor;
+          drawRoundedRect(-72, -122, Math.max(10, (82 * loadPct) / 100), 14, 7);
+          ctx.fill();
+          ctx.fillStyle = loadPct >= 85 ? '#9e1c13' : '#1d1b18';
+          ctx.font = '800 24px "JetBrains Mono", monospace';
+          ctx.fillText(`${loadPct}%`, 54, -114);
+        }
+
+        ctx.restore();
+      }
+
+      function drawEdge(x1, y1, x2, y2, strokeC, dashed, packetProgress, packetColor) {
+        ctx.save();
+        ctx.strokeStyle = strokeC;
+        ctx.lineWidth = 5;
+        if (dashed) ctx.setLineDash([14, 12]);
+        ctx.beginPath();
+        ctx.moveTo(x1, y1);
+        ctx.lineTo(x2, y2);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        if (typeof packetProgress === 'number') {
+          const px = x1 + (x2 - x1) * packetProgress;
+          const py = y1 + (y2 - y1) * packetProgress;
+          ctx.fillStyle = packetColor;
+          ctx.strokeStyle = strokeC;
+          ctx.lineWidth = 3.5;
+          ctx.beginPath();
+          ctx.arc(px, py, 12, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
+
+      function drawMetricBox(x, y, w, label, val, bg, borderC, accentC, valC) {
+        ctx.save();
+        ctx.fillStyle = bg;
+        ctx.strokeStyle = borderC;
+        ctx.lineWidth = 3;
+        drawRoundedRect(x, y, w, 122, 22);
+        ctx.fill();
+        ctx.stroke();
+        if (accentC) {
+          ctx.fillStyle = accentC;
+          drawRoundedRect(x, y, 10, 122, 6);
+          ctx.fill();
+        }
+        ctx.fillStyle = valC || '#6f6961';
+        ctx.font = '700 21px "JetBrains Mono", monospace';
+        ctx.textAlign = 'left';
+        ctx.fillText(label, x + 24, y + 40);
+        ctx.fillStyle = valC || '#1d1b18';
+        ctx.font = '800 40px "JetBrains Mono", monospace';
+        ctx.fillText(val, x + 24, y + 90);
+        ctx.restore();
+      }
+
+      function renderFrame(t) {
+        const p = PALETTES[reelTheme];
+        ctx.fillStyle = p.bg;
+        ctx.fillRect(0, 0, W, H);
+        drawIsoGrid(p);
+
+        // Persistent top watermark pill
+        drawPill(W / 2, 118, `${inpHandle.value || '@coding_with_pal'} · SYSTEM DESIGN`, p.sheet, p.ink, p.ink, 24);
+
+        // SCENE 1: HOOK (0 - 3.5s)
+        if (t < 3.5) {
+          const st = clamp01(t / 0.5);
+          const pop = easeOutCubic(st);
+
+          ctx.save();
+          ctx.translate(W / 2, 610 + (1 - pop) * 50);
+          ctx.globalAlpha = pop;
+
+          drawPill(0, -170, 'STOP READING', p.dangerBg, p.dangerStroke, p.dangerInk, 34);
+
+          ctx.fillStyle = p.ink;
+          ctx.font = '800 72px "JetBrains Mono", monospace';
+          ctx.textAlign = 'center';
+          ctx.fillText('Boring System', 0, -40);
+          ctx.fillText('Design PDFs.', 0, 56);
+
+          // Green highlighter
+          const hw = 640 * easeOutCubic(clamp01((t - 0.7) / 0.6));
+          ctx.fillStyle = p.green2;
+          ctx.fillRect(-hw / 2, 188, hw, 26);
+
+          ctx.fillStyle = p.ink;
+          ctx.font = '800 60px "JetBrains Mono", monospace';
+          ctx.fillText('Watch it LIVE.', 0, 185);
+          ctx.restore();
+
+          // Floating isometric preview
+          const bounce = Math.sin(t * 4) * 14;
+          drawHexNode(290, 1280 + bounce, 'Client', p.yellowTop, p.yellowSide, p.ink, p.ink, easeOutCubic(clamp01((t - 0.5) / 0.5)));
+          drawHexNode(790, 1280 - bounce, 'Server', p.blueTop, p.blueSide, p.ink, p.ink, easeOutCubic(clamp01((t - 0.8) / 0.5)), 30);
+          if (t > 1.2) {
+            drawEdge(402, 1280, 678, 1280, p.ink, false, (t * 0.8) % 1, '#f28c45');
+          }
+          drawPill(W / 2, 1600, 'Animated · Step-by-Step', p.green, p.ink, p.greenInk, 30);
+        }
+
+        // SCENE 2: REQUEST LIFECYCLE (3.5 - 9.0s)
+        else if (t < 9.0) {
+          const lt = t - 3.5;
+          ctx.fillStyle = p.ink;
+          ctx.font = '800 54px "JetBrains Mono", monospace';
+          ctx.textAlign = 'center';
+          ctx.fillText('1 Click. Every Hop.', W / 2, 310);
+
+          const totalMs = lt < 1.3 ? 20 : lt < 2.6 ? 80 : lt < 4.0 ? 155 : 275;
+          drawMetricBox(100, 380, 420, 'DNS + TLS', lt < 1.3 ? '20 ms' : '80 ms', p.card, p.line, null, p.ink);
+          drawMetricBox(560, 380, 420, 'TOTAL READY', `${totalMs} ms`, p.card, p.green2, p.green2, p.ink);
+
+          drawHexNode(260, 810, 'Browser', p.yellowTop, p.yellowSide, p.ink, p.ink, 1);
+          drawHexNode(780, 740, 'DNS\n20ms', p.orangeTop, p.orangeSide, p.ink, p.ink, easeOutCubic(clamp01(lt / 0.5)));
+          drawHexNode(540, 1140, 'Web\nServer', p.blueTop, p.blueSide, p.ink, p.ink, easeOutCubic(clamp01((lt - 1.0) / 0.5)), 34);
+          drawHexNode(800, 1480, 'Database\nSQL', p.purpleTop, p.purpleSide, p.ink, p.ink, easeOutCubic(clamp01((lt - 2.1) / 0.5)), 22);
+
+          drawEdge(372, 790, 668, 755, p.muted, true, (lt * 0.9) % 1, '#5cb85c');
+          if (lt > 1.2) drawEdge(325, 885, 465, 1065, p.ink, false, (lt * 0.85) % 1, '#f28c45');
+          if (lt > 2.2) drawEdge(608, 1218, 735, 1395, p.ink, false, (lt * 0.95) % 1, '#5cb85c');
+
+          drawPill(W / 2, 1710, 'GET /products -> 200 OK', p.sheet, p.ink, p.ink, 30);
+        }
+
+        // SCENE 3: DB MELTING INCIDENT -> FIXED (9.0 - 15.5s)
+        else if (t < 15.5) {
+          const lt = t - 9.0;
+          const fixed = lt >= 3.2;
+
+          ctx.fillStyle = fixed ? p.green2 : p.dangerStroke;
+          ctx.font = '800 54px "JetBrains Mono", monospace';
+          ctx.textAlign = 'center';
+          ctx.fillText(fixed ? '✓ Redis Cache Added!' : '⚠ Production Incident!', W / 2, 310);
+
+          drawMetricBox(
+            100,
+            380,
+            420,
+            'PAGE LOAD P95',
+            fixed ? '40 ms' : '450 ms',
+            fixed ? p.green : p.dangerBg,
+            fixed ? p.green2 : p.dangerStroke,
+            fixed ? p.green2 : p.dangerStroke,
+            fixed ? p.greenInk : p.dangerInk
+          );
+          drawMetricBox(
+            560,
+            380,
+            420,
+            'DATABASE CPU',
+            fixed ? '25%' : '92%',
+            fixed ? p.green : p.dangerBg,
+            fixed ? p.green2 : p.dangerStroke,
+            fixed ? p.green2 : p.dangerStroke,
+            fixed ? p.greenInk : p.dangerInk
+          );
+
+          drawHexNode(260, 960, 'Load\nBalancer', p.orangeTop, p.orangeSide, p.ink, p.ink, 1);
+          drawHexNode(540, 1180, 'App\nServer', p.blueTop, p.blueSide, p.ink, p.ink, 1, fixed ? 32 : 30);
+          drawHexNode(
+            820,
+            920,
+            'Database',
+            fixed ? p.purpleTop : p.redTop,
+            fixed ? p.purpleSide : p.redSide,
+            fixed ? p.ink : p.dangerStroke,
+            p.ink,
+            1,
+            fixed ? 25 : 92
+          );
+
+          drawEdge(345, 1028, 455, 1112, p.ink, false, (lt * 0.9) % 1, '#f28c45');
+          drawEdge(625, 1110, 735, 995, fixed ? p.muted : p.dangerStroke, fixed, (lt * (fixed ? 0.4 : 0.9)) % 1, '#eab308');
+
+          if (fixed) {
+            const popC = easeOutCubic(clamp01((lt - 3.2) / 0.5));
+            drawHexNode(540, 1520, 'Redis\nCache', p.green, p.green2, p.ink, p.greenInk, popC, 28);
+            drawEdge(540, 1272, 540, 1420, p.ink, false, (lt * 1.2) % 1, '#7b5cd6');
+            drawPill(W / 2, 1730, '80% Cache Hit · 11× Faster', p.green, p.ink, p.greenInk, 30);
+          } else {
+            drawPill(W / 2, 1730, 'Fix it interactively in Practice Mode', p.amber, p.ink, p.ink, 28);
+          }
+        }
+
+        // SCENE 4: SCALE SLIDER 100 -> 10M (15.5 - 21.0s)
+        else if (t < 21.0) {
+          const lt = t - 15.5;
+          const stage = lt < 1.6 ? 0 : lt < 3.4 ? 1 : 2;
+          const scales = [
+            { users: '100', qps: '1 / s', bill: '$20 / mo', title: 'Start Boring' },
+            { users: '100K', qps: '800 / s', bill: '$4,200 / mo', title: 'Add Cache + Replicas' },
+            { users: '10M', qps: '20,000 / s', bill: '$500K / mo', title: 'Shard + Multi-Region' },
+          ][stage];
+
+          ctx.fillStyle = p.ink;
+          ctx.font = '800 52px "JetBrains Mono", monospace';
+          ctx.textAlign = 'center';
+          ctx.fillText('Scale 100 -> 10M Users', W / 2, 310);
+
+          drawMetricBox(100, 380, 280, 'USERS', scales.users, p.card, p.green2, p.green2, p.ink);
+          drawMetricBox(400, 380, 290, 'PEAK QPS', scales.qps, p.card, p.line, null, p.ink);
+          drawMetricBox(710, 380, 270, 'BILL', scales.bill, p.card, p.line, null, p.ink);
+
+          drawHexNode(230, 1020, 'Global\nRouter', p.orangeTop, p.orangeSide, p.ink, p.ink, 1);
+          drawHexNode(540, 1020, stage === 2 ? 'US + EU\nCells' : 'App\nFleet', p.blueTop, p.blueSide, p.ink, p.ink, 1, 45);
+          drawHexNode(850, 840, stage === 2 ? 'Shard A-M' : 'Primary\nDB', p.purpleTop, p.purpleSide, p.ink, p.ink, 1, 42);
+
+          drawEdge(342, 1020, 428, 1020, p.ink, false, (lt * 1.1) % 1, '#f28c45');
+          drawEdge(632, 968, 755, 895, p.ink, false, (lt * 1.1) % 1, '#5cb85c');
+
+          if (stage >= 1) {
+            drawHexNode(540, 1380, 'Redis\nCluster', p.green, p.green2, p.ink, p.greenInk, 1, 34);
+            drawEdge(540, 1118, 540, 1280, p.ink, false, (lt * 1.2) % 1, '#7b5cd6');
+          }
+          if (stage === 2) {
+            drawHexNode(850, 1220, 'Shard N-Z', p.purpleTop, p.purpleSide, p.ink, p.ink, 1, 48);
+            drawEdge(632, 1072, 755, 1165, p.ink, false, (lt * 1.0) % 1, '#5cb85c');
+          }
+
+          // Slider track
+          const sliderProg = clamp01(lt / 4.2);
+          ctx.fillStyle = p.line;
+          drawRoundedRect(140, 1660, 800, 16, 8);
+          ctx.fill();
+          ctx.fillStyle = p.green2;
+          drawRoundedRect(140, 1660, 800 * sliderProg, 16, 8);
+          ctx.fill();
+          ctx.fillStyle = p.green;
+          ctx.strokeStyle = p.ink;
+          ctx.lineWidth = 5;
+          ctx.beginPath();
+          ctx.arc(140 + 800 * sliderProg, 1668, 28, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+
+          drawPill(W / 2, 1760, scales.title, p.sheet, p.ink, p.ink, 28);
+        }
+
+        // SCENE 5: 4 MODES SHOWCASE (21.0 - 24.5s)
+        else if (t < 24.5) {
+          const lt = t - 21.0;
+          ctx.fillStyle = p.ink;
+          ctx.font = '800 54px "JetBrains Mono", monospace';
+          ctx.textAlign = 'center';
+          ctx.fillText('Everything Inside:', W / 2, 340);
+
+          const cards = [
+            { title: '1. Learn Mode', sub: '14 animated lessons · 9 modules', c: p.green },
+            { title: '2. Practice Mode', sub: 'Fix live melting databases', c: p.amber },
+            { title: '3. Scale Blueprints', sub: 'Slide 100 -> 10M users', c: p.violet },
+            { title: '4. Cheatsheets', sub: 'Numbers, tables & Ctrl+K search', c: p.blueTop },
+          ];
+          cards.forEach((card, i) => {
+            const pCard = easeOutCubic(clamp01((lt - i * 0.35) / 0.45));
+            ctx.save();
+            ctx.globalAlpha = pCard;
+            const y = 460 + i * 285 + (1 - pCard) * 40;
+            ctx.fillStyle = p.ink;
+            drawRoundedRect(108, y + 10, 876, 225, 28);
+            ctx.fill();
+            ctx.fillStyle = card.c;
+            ctx.strokeStyle = p.ink;
+            ctx.lineWidth = 4;
+            drawRoundedRect(100, y, 876, 225, 28);
+            ctx.fill();
+            ctx.stroke();
+
+            ctx.fillStyle = p.ink;
+            ctx.textAlign = 'left';
+            ctx.font = '800 44px "JetBrains Mono", monospace';
+            ctx.fillText(card.title, 155, y + 92);
+            ctx.font = '600 28px "JetBrains Mono", monospace';
+            ctx.fillText(card.sub, 155, y + 158);
+            ctx.restore();
+          });
+        }
+
+        // SCENE 6: CTA OUTRO (24.5 - 28.0s)
+        else {
+          const lt = t - 24.5;
+          const pop = easeOutCubic(clamp01(lt / 0.5));
+
+          ctx.save();
+          ctx.translate(W / 2, 760);
+          ctx.scale(0.92 + 0.08 * pop, 0.92 + 0.08 * pop);
+          ctx.globalAlpha = pop;
+
+          ctx.fillStyle = p.ink;
+          ctx.font = '800 72px "JetBrains Mono", monospace';
+          ctx.textAlign = 'center';
+          ctx.fillText('Learn System', 0, -140);
+          ctx.fillText('Design Visually.', 0, -44);
+
+          const pulse = 1 + Math.sin(lt * 6) * 0.025;
+          ctx.save();
+          ctx.scale(pulse, pulse);
+          drawPill(0, 140, inpUrl.value || 'Link in bio · Free & Interactive', p.green, p.ink, p.greenInk, 34);
+          ctx.restore();
+
+          drawPill(0, 290, `Follow ${inpHandle.value || '@coding_with_pal'}`, p.amber, p.ink, p.ink, 32);
+          ctx.fillStyle = p.muted;
+          ctx.font = '700 28px "JetBrains Mono", monospace';
+          ctx.fillText('Created by Sourav Pal', 0, 420);
+          ctx.restore();
+        }
+      }
+
+      function renderScenePills() {
+        const activeIdx = SCENES.findIndex((s) => elapsed >= s.start && elapsed < s.end);
+        pillsEl.innerHTML = SCENES.map(
+          (s, i) => `<button class="scene-pill ${i === activeIdx ? 'active' : ''}" type="button" data-start="${s.start}">${s.title}</button>`
+        ).join('');
+        pillsEl.querySelectorAll('[data-start]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            elapsed = parseFloat(btn.getAttribute('data-start')) + 0.05;
+            renderScenePills();
+          });
+        });
+      }
+
+      function tick(now) {
+        const dt = Math.min(0.1, (now - lastFrameTs) / 1000);
+        lastFrameTs = now;
+
+        if (playing) {
+          elapsed += dt;
+          if (elapsed >= TOTAL_DURATION) {
+            if (exporting && recorder && recorder.state === 'recording') {
+              recorder.stop();
+              playing = false;
+              elapsed = TOTAL_DURATION - 0.05;
+            } else {
+              elapsed = 0;
+            }
+          }
+        }
+
+        renderFrame(elapsed);
+        progressEl.style.width = `${Math.min(100, (elapsed / TOTAL_DURATION) * 100).toFixed(1)}%`;
+        timecodeEl.textContent = `${elapsed.toFixed(1).padStart(4, '0')}s / ${TOTAL_DURATION.toFixed(1)}s`;
+        requestAnimationFrame(tick);
+      }
+
+      btnPlay.addEventListener('click', () => {
+        playing = !playing;
+        btnPlay.textContent = playing ? '⏸ Pause' : '▶ Play';
+      });
+
+      btnReplay.addEventListener('click', () => {
+        elapsed = 0;
+        playing = true;
+        btnPlay.textContent = '⏸ Pause';
+        renderScenePills();
+      });
+
+      themeBtn.addEventListener('click', () => {
+        reelTheme = reelTheme === 'light' ? 'dark' : 'light';
+        themeBtn.textContent = `Theme: ${reelTheme === 'light' ? 'Light' : 'Dark'}`;
+      });
+
+      btnExport.addEventListener('click', () => {
+        if (exporting) return;
+        if (!canvas.captureStream || typeof MediaRecorder === 'undefined') {
+          exportStatus.textContent = 'MediaRecorder is not supported in this browser.';
+          return;
+        }
+
+        const stream = canvas.captureStream(60);
+        const mime = MediaRecorder.isTypeSupported('video/webm;codecs=vp9') ? 'video/webm;codecs=vp9' : 'video/webm';
+        const chunks = [];
+        recorder = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: 6000000 });
+
+        recorder.ondataavailable = (e) => {
+          if (e.data && e.data.size > 0) chunks.push(e.data);
+        };
+
+        recorder.onstop = () => {
+          exporting = false;
+          btnExport.disabled = false;
+          btnExport.textContent = '⬇ Export Video (.webm)';
+          const blob = new Blob(chunks, { type: mime });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `system-design-reel-${reelTheme}.webm`;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          URL.revokeObjectURL(url);
+          exportStatus.textContent = `✓ Exported system-design-reel-${reelTheme}.webm (${(blob.size / 1024 / 1024).toFixed(2)} MB)`;
+        };
+
+        exporting = true;
+        elapsed = 0;
+        playing = true;
+        btnPlay.textContent = '⏸ Pause';
+        btnExport.disabled = true;
+        btnExport.textContent = '⏺ Recording 28s Reel...';
+        exportStatus.textContent = 'Recording full 1080×1920 cut — keep this tab active for 28 seconds...';
+        recorder.start(250);
+      });
+
+      renderScenePills();
+      setInterval(() => {
+        if (playing) renderScenePills();
+      }, 400);
+      requestAnimationFrame(tick);
+    })();
+  </script>
+</body>
+</html>

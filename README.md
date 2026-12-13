@@ -23,6 +23,7 @@ Zero build tools or npm packages are required:
 2. **Option B (Direct file):**
    Open `index.html` directly in your browser.
 
-## Creator
+## Creator & Promo Reel
 
-Created by **Sourav Pal** ([Portfolio](portfolio.html)) — [LinkedIn](https://www.linkedin.com/in/sourav112/) · [X (@souravCoder1)](https://x.com/souravCoder1) · [Instagram (@coding_with_pal)](https://www.instagram.com/coding_with_pal/)
+- Created by **Sourav Pal** ([Portfolio](portfolio.html)) — [LinkedIn](https://www.linkedin.com/in/sourav112/) · [X (@souravCoder1)](https://x.com/souravCoder1) · [Instagram (@coding_with_pal)](https://www.instagram.com/coding_with_pal/)
+- **Instagram Reel Studio:** Open [reel-studio.html](reel-studio.html) to preview and export a 28-second `1080×1920` promo Reel, with script & captions in [REEL_PROMO_KIT.md](REEL_PROMO_KIT.md).

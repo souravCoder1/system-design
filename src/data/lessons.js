@@ -175,6 +175,8 @@
                 dy2: 16,
                 style: 'dashed',
                 label: 'cached · 5 min',
+                labelDx: 18,
+                labelDy: -8,
               },
               {
                 from: 'you',
@@ -223,6 +225,8 @@
                 dy2: 16,
                 style: 'dashed',
                 label: 'cached · 5 min',
+                labelDx: 18,
+                labelDy: -8,
               },
               {
                 from: 'you',
@@ -270,6 +274,8 @@
                 dy2: 16,
                 style: 'dashed',
                 label: 'cached · 5 min',
+                labelDx: 18,
+                labelDy: -8,
               },
               {
                 from: 'you',
@@ -542,6 +548,8 @@
                 dy2: 16,
                 style: 'dashed',
                 label: 'cached',
+                labelDx: 18,
+                labelDy: -8,
               },
               {
                 from: 'you',

@@ -283,7 +283,7 @@
     );
 
     if (node.pill) {
-      g.appendChild(renderPillLabel(node.pill, -26, -60, { fontSize: 11, bg: 'var(--sheet)' }));
+      g.appendChild(renderPillLabel(node.pill, -48, -74, { fontSize: 11, bg: 'var(--sheet)' }));
     }
     g.appendChild(renderPillLabel(node.label || 'you', 0, 56, { fontSize: 11.5 }));
     return g;
